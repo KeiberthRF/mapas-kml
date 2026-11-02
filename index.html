@@ -32,6 +32,25 @@
       transition: opacity 0.5s ease;
     }
 
+    /* Etiqueta de Actualización del SIG en parte inferior izquierda */
+    #sig-update-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      color: #94a3b8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      pointer-events: none;
+    }
+    #sig-update-badge span { color: #38bdf8; }
+
     #floating-search-btn {
       position: absolute;
       top: 10px;
@@ -78,6 +97,19 @@
       pointer-events: none;
       transform: translateX(120%);
     }
+
+    .user-info-card {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+    }
+    .user-info-card .u-label { color: #94a3b8; font-weight: 600; }
+    .user-info-card .u-value { color: #38bdf8; font-weight: 800; text-transform: uppercase; }
 
     .panel-header-bar {
       display: flex;
@@ -218,7 +250,8 @@
 
     @media (max-width: 600px) {
       #side-panel { top: 10px; right: 10px; left: 10px; width: auto; }
-      #status-msg { top: auto; bottom: 15px; left: 10px; }
+      #status-msg { top: auto; bottom: 45px; left: 10px; }
+      #sig-update-badge { bottom: 10px; left: 10px; }
     }
   </style>
 </head>
@@ -237,12 +270,23 @@
 
   <div id="status-msg">Cargando datos del KML...</div>
 
+  <!-- Indicador visual de última actualización -->
+  <div id="sig-update-badge">
+    Actualización SIG: <span id="sig-update-date">02/Nov/2026</span>
+  </div>
+
   <button id="floating-search-btn" onclick="openPanel()">🔍 Buscar</button>
 
   <div id="side-panel">
     <div class="panel-header-bar">
       <span>FILTROS Y BÚSQUEDA</span>
       <button class="btn-close-panel" onclick="closePanel()">✖</button>
+    </div>
+
+    <!-- Muestra el Usuario Conectado -->
+    <div class="user-info-card">
+      <span class="u-label">Usuario:</span>
+      <span class="u-value" id="display-user-name">Cargando...</span>
     </div>
 
     <label for="select-depto">Departamento</label>
@@ -255,7 +299,6 @@
       <option value="todos">Todos los Municipios</option>
     </select>
 
-    <!-- Botón Dashboard Integrado -->
     <button type="button" id="btn-dashboard-panel" onclick="abrirDashboardFiltrado()" style="width: 100%; margin-top: 4px; padding: 9px; background-color: #16a34a; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: background 0.2s; font-size: 12px;">
       📊 Ver Dashboard Estadístico
     </button>
@@ -290,7 +333,7 @@
 
   <div id="map"></div>
 
-  <!-- Formulario oculto para actualizar la fila en Google Sheets -->
+  <!-- Formulario oculto de salida -->
   <iframe name="hidden_iframe_logout" id="hidden_iframe_logout" style="display:none;"></iframe>
   <form id="logout-cloud-form" action="https://script.google.com/macros/s/AKfycbyhyE9eQDA66Gq8IkIjxXbOmNz9KypQ_RH0G7wvyOoYalTJ0pfbP3KPPmOojijhe8MjRQ/exec" method="POST" target="hidden_iframe_logout" style="display:none;">
     <input type="text" name="accion" value="cierre">
@@ -301,13 +344,16 @@
     <input type="text" name="permanencia" id="out_permanencia">
   </form>
 
-  <!-- Librerías Leaflet y Conversor KML -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/@tmcw/togeojson@5.8.1/dist/togeojson.umd.js"></script>
 
   <script>
-    if (currentSession && (currentSession.role === 'admin' || String(currentSession.role).toLowerCase() === 'admin')) {
-      document.getElementById('btn-logs').style.display = 'block';
+    // Mostrar usuario conectado
+    if (currentSession) {
+      document.getElementById('display-user-name').innerText = currentSession.name || currentSession.user;
+      if (currentSession.role === 'admin' || String(currentSession.role).toLowerCase() === 'admin') {
+        document.getElementById('btn-logs').style.display = 'block';
+      }
     }
 
     var statusDiv = document.getElementById('status-msg');
@@ -569,30 +615,36 @@
       renderMapFeatures();
     });
 
-    // --- CONTROL DE INACTIVIDAD MULTI-PESTAÑA CORREGIDO ---
-    const INACTIVITY_LIMIT = 3 * 60 * 1000; // 3 minutos en milisegundos
+    // --- MANEJO ROBUSTO DE INACTIVIDAD (APTA PARA MÓVILES) ---
+    const INACTIVITY_LIMIT = 3 * 60 * 1000; // 3 minutos de inactividad
 
     function registrarActividadGlobal() {
       localStorage.setItem('sig_last_active_time', Date.now().toString());
     }
 
-    // Inicializar marca de tiempo al entrar si no existe
     if (!localStorage.getItem('sig_last_active_time')) {
       registrarActividadGlobal();
     }
 
-    // Sincronización entre pestañas: Si el usuario interactúa en dashboard_aguacate.html u otra pestaña,
-    // el evento 'storage' capturará el cambio y mantendrá activa la pestaña del mapa.
-    window.addEventListener('storage', function(e) {
-      if (e.key === 'sig_last_active_time') {
-        // La actividad cambió en otra pestaña (ej. dashboard_aguacate.html)
+    // Al regresar la visibilidad a la pantalla (desbloquear celular o volver de otra app), se reinicia la marca
+    document.addEventListener('visibilitychange', function() {
+      if (document.visibilityState === 'visible') {
+        registrarActividadGlobal();
       }
     });
 
-    // Verificador continuo cada 3 segundos
+    // Eventos de interacción directa
+    ['mousemove', 'keydown', 'click', 'touchstart', 'touchmove', 'scroll'].forEach(eventType => {
+      window.addEventListener(eventType, registrarActividadGlobal, { capture: true, passive: true });
+    });
+
+    // Chequeo de inactividad cada 5 segundos
     setInterval(function() {
       if (!currentSession) return;
       
+      // Si la pestaña está oculta/minimizada no forzar el despido para evitar cierres erróneos
+      if (document.visibilityState === 'hidden') return;
+
       const lastActive = Number(localStorage.getItem('sig_last_active_time') || Date.now());
       const now = Date.now();
       const elapsed = now - lastActive;
@@ -601,12 +653,7 @@
         alert('Sesión cerrada automáticamente por 3 minutos de inactividad.');
         logout('Inactividad (3 min)');
       }
-    }, 3000);
-
-    // Registrar interacciones directas en la ventana actual con fase de captura
-    ['mousemove', 'keydown', 'click', 'touchstart', 'touchmove', 'scroll', 'visibilitychange'].forEach(eventType => {
-      window.addEventListener(eventType, registrarActividadGlobal, true);
-    });
+    }, 5000);
 
     // REGISTRO DE SALIDA Y ACTUALIZACIÓN EN GOOGLE SHEETS
     function registrarSalidaSesion(tipoCierre) {
