@@ -36,7 +36,7 @@
 <body>
 
   <script>
-    const currentSession = JSON.parse(sessionStorage.getItem('current_session') || 'null');
+    const currentSession = JSON.parse(sessionStorage.getItem('current_session') || localStorage.getItem('current_session') || 'null');
     if (!currentSession || (currentSession.role !== 'admin' && String(currentSession.role).toLowerCase() !== 'admin')) {
       alert('Acceso restringido únicamente para administradores.');
       window.location.href = 'index.html';
@@ -172,12 +172,9 @@
         const badgeClass = isExitoso ? 'badge-exitoso' : 'badge-fallido';
         const statusText = isExitoso ? '✓ Exitoso' : '✕ Fallido';
 
-        // Calcular minutos de permanencia si el log contiene marcas de tiempo de entrada y salida
         let permanenciaTexto = log.detalle || (isExitoso ? 'Acceso Correcto' : 'Intento Fallido');
-        if (log.duracionMinutos !== undefined && log.duracionMinutos !== null) {
-          permanenciaTexto = `⏱️ Permanencia: <strong>${log.duracionMinutos} min</strong> (${log.detalle || 'Acceso Correcto'})`;
-        } else if (isExitoso) {
-          permanenciaTexto = `⏱️ Sesión activa / Registrada`;
+        if (log.permanencia && log.permanencia !== 'N/A') {
+          permanenciaTexto = `⏱️ ${log.permanencia} (${log.detalle || 'Acceso Correcto'})`;
         }
 
         tr.innerHTML = `
@@ -190,7 +187,6 @@
       });
     }
 
-    // Función para limpiar únicamente la vista local sin alterar Google Sheets
     function clearScreenLogs() {
       if (confirm('¿Deseas limpiar la lista visual de esta pantalla? (Los registros en Google Sheets se mantendrán intactos).')) {
         localStorage.setItem('sig_access_logs', JSON.stringify([]));
@@ -218,7 +214,7 @@
         content += String(item.usuario || '').padEnd(20) + 
                    String(item.fechaHora || '').padEnd(28) + 
                    String(item.estado || '').padEnd(15) + 
-                   String(item.detalle || 'Registrado') + "\n";
+                   String(item.detalle || 'Registrado') + " | " + String(item.permanencia || '') + "\n";
       });
 
       const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
