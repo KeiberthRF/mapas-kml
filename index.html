@@ -607,8 +607,8 @@
       renderMapFeatures();
     });
 
-    // --- MANEJO ROBUSTO DE INACTIVIDAD (APTA PARA MÓVILES) ---
-    const INACTIVITY_LIMIT = 3 * 60 * 1000; // 3 minutos de inactividad
+    // --- MANEJO ROBUSTO DE INACTIVIDAD Y CIERRE ---
+    const INACTIVITY_LIMIT = 3 * 60 * 1000; // 3 minutos
 
     function registrarActividadGlobal() {
       localStorage.setItem('sig_last_active_time', Date.now().toString());
@@ -642,33 +642,56 @@
       }
     }, 5000);
 
-    // REGISTRO DE SALIDA Y ACTUALIZACIÓN EN GOOGLE SHEETS
-    function registrarSalidaSesion(tipoCierre) {
-      if (currentSession) {
-        const loginTime = Number(currentSession.loginTime) || (new Date().getTime() - 60000);
-        const now = new Date();
-        const diffMs = now.getTime() - loginTime;
-        const durationMinutes = Math.max(1, Math.round(diffMs / 60000));
-        const fechaHoraSalida = now.toLocaleDateString('es-HN') + ' ' + now.toLocaleTimeString('es-HN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    // REGISTRO DE SALIDA MEJORADO (Usa beacon y evita duplicados en una línea)
+    let isLoggedOut = false;
 
+    function registrarSalidaSesion(tipoCierre) {
+      if (!currentSession || isLoggedOut) return;
+      isLoggedOut = true;
+
+      const loginTime = Number(currentSession.loginTime) || (new Date().getTime() - 60000);
+      const now = new Date();
+      const diffMs = now.getTime() - loginTime;
+      const durationMinutes = Math.max(1, Math.round(diffMs / 60000)) + " min";
+      const fechaHoraSalida = now.toLocaleDateString('es-HN') + ' ' + now.toLocaleTimeString('es-HN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+      // Actualizar localStorage local
+      try {
         let accessLogs = JSON.parse(localStorage.getItem('sig_access_logs') || '[]');
         if (accessLogs.length > 0) {
           for (let i = accessLogs.length - 1; i >= 0; i--) {
             if (accessLogs[i].usuario === currentSession.user && (accessLogs[i].permanencia === 'Sesión Iniciada' || accessLogs[i].permanencia === 'N/A')) {
-              accessLogs[i].permanencia = `${durationMinutes} min`;
+              accessLogs[i].permanencia = durationMinutes;
               accessLogs[i].detalle = `Acceso Correcto (${tipoCierre})`;
               break;
             }
           }
           localStorage.setItem('sig_access_logs', JSON.stringify(accessLogs));
         }
+      } catch (e) {}
 
+      // URL del Google Apps Script
+      const scriptURL = "https://script.google.com/macros/s/AKfycbyhyE9eQDA66Gq8IkIjxXbOmNz9KypQ_RH0G7wvyOoYalTJ0pfbP3KPPmOojijhe8MjRQ/exec";
+      
+      const payload = new URLSearchParams({
+        accion: 'cierre',
+        usuario: currentSession.user,
+        fechaHora: fechaHoraSalida,
+        estado: 'Exitoso',
+        detalle: tipoCierre,
+        permanencia: durationMinutes
+      });
+
+      // navigator.sendBeacon garantiza el envío incluso al cerrar la pestaña bruscamente con la "X"
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(scriptURL, payload);
+      } else {
         try {
           document.getElementById('out_usuario').value = currentSession.user;
           document.getElementById('out_fechaHora').value = fechaHoraSalida;
           document.getElementById('out_estado').value = 'Exitoso';
           document.getElementById('out_detalle').value = tipoCierre;
-          document.getElementById('out_permanencia').value = `${durationMinutes} min`;
+          document.getElementById('out_permanencia').value = durationMinutes;
           document.getElementById('logout-cloud-form').submit();
         } catch (e) {}
       }
@@ -684,7 +707,8 @@
       }, 350);
     }
 
-    window.addEventListener('beforeunload', function() {
+    // Captura el cierre de pestaña o navegador con la "X"
+    window.addEventListener('pagehide', function() {
       if (currentSession) {
         registrarSalidaSesion('Cierre de Pestaña / Navegador');
       }
