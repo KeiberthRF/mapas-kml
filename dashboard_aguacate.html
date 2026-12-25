@@ -211,7 +211,7 @@
       </div>
     </div>
 
-    <!-- SECCIÓN 1: Tarjetas KPI Principales (Arriba) -->
+    <!-- SECCIÓN 1: Tarjetas KPI Principales -->
     <div class="row g-3 mb-3">
       <div class="col-md-3">
         <div class="kpi-card kpi-card-clickable" onclick="mostrarModalFincasRazas()" title="Ver distribución detallada de fincas por razas">
@@ -250,7 +250,7 @@
       </div>
     </div>
 
-    <!-- SECCIÓN 2: Tarjetas Slides Secundarias (Abajo) -->
+    <!-- SECCIÓN 2: Tarjetas Slides Secundarias -->
     <div class="metrics-slider-container">
       <div class="metric-slide-card metric-slide-card-clickable" onclick="mostrarModalConRiegoDetalle()" title="Ver listado de fincas con riego">
         <div class="kpi-title"><i class="fa-solid fa-droplet me-1 text-primary"></i> Fincas con Riego <i class="fa-solid fa-circle-info float-end text-primary"></i></div>
@@ -307,7 +307,7 @@
 
   </div>
 
-  <!-- MODALES EMERGENTES (sin cambios) -->
+  <!-- MODALES EMERGENTES -->
   <div class="modal fade" id="modalFincasRazas" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-md modal-dialog-centered">
       <div class="modal-content shadow">
@@ -521,13 +521,11 @@
       Chart.register(ChartDataLabels);
     }
 
-    // --- CONTROL DE ROL (SOLO ADMINISTRADORES) ---
+    // --- CONTROL DE ROL (ADMIN, ADMINISTRADOR Y KEIBER; BLOQUEA INVITADO) ---
     function obtenerRolUsuario() {
-      const urlRol = new URLSearchParams(window.location.search).get('rol');
-      if (urlRol) {
-        const normalizado = String(urlRol).toLowerCase().trim();
-        if (normalizado === 'admin' || normalizado === 'administrador') return 'admin';
-      }
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlRol = urlParams.get('rol') || urlParams.get('usuario');
+      if (urlRol) return String(urlRol).toLowerCase().trim();
 
       const clavesSesion = ['pnah_sesion', 'sesionUsuario', 'usuarioActual'];
       for (const clave of clavesSesion) {
@@ -535,18 +533,19 @@
         if (raw) {
           try {
             const obj = JSON.parse(raw);
-            if (obj && obj.rol) return String(obj.rol).toLowerCase().trim();
+            const valor = (obj && (obj.rol || obj.usuario || obj.nombre)) || '';
+            if (valor) return String(valor).toLowerCase().trim();
           } catch (_) {}
         }
       }
 
-      const rolDirecto = sessionStorage.getItem('rolUsuario') || localStorage.getItem('rolUsuario') || 'invitado';
-      return String(rolDirecto).toLowerCase().trim();
+      const directo = sessionStorage.getItem('rolUsuario') || localStorage.getItem('rolUsuario') || 'invitado';
+      return String(directo).toLowerCase().trim();
     }
 
     function esUsuarioAdmin() {
       const rol = obtenerRolUsuario();
-      return rol === 'admin' || rol === 'administrador';
+      return rol === 'admin' || rol === 'administrador' || rol === 'keiber';
     }
 
     function aplicarPermisosUI() {
@@ -814,38 +813,31 @@
       `;
     }
 
-    // --- GENERACIÓN DE REPORTE PDF (PÁG 1: RESUMEN + GRÁFICAS + RANKING | PÁG 2: DETALLE POR PRODUCTOR) ---
+    // --- GENERACIÓN DE REPORTE PDF (CON FALLBACK SI FALTA AUTOTABLE) ---
+    function tieneAutoTable(doc) {
+      return typeof doc.autoTable === 'function' || typeof window.jspdfAutoTable === 'function';
+    }
+
     function ejecutarAutoTable(doc, options) {
-      if (typeof doc.autoTable === 'function') {
-        doc.autoTable(options);
-      } else if (typeof window.jspdfAutoTable === 'function') {
-        window.jspdfAutoTable(doc, options);
-      } else {
-        throw new Error('No se cargó el plugin jspdf-autotable.');
-      }
+      if (typeof doc.autoTable === 'function') doc.autoTable(options);
+      else if (typeof window.jspdfAutoTable === 'function') window.jspdfAutoTable(doc, options);
     }
 
     async function crearGraficaBase64(labels, data, titulo, colores) {
+      if (typeof Chart === 'undefined') return null;
       const canvas = document.createElement('canvas');
       canvas.width = 700;
       canvas.height = 280;
       const ctx = canvas.getContext('2d');
-
       const chart = new Chart(ctx, {
         type: 'bar',
         data: { labels, datasets: [{ label: titulo, data, backgroundColor: colores, borderRadius: 4 }] },
         options: {
-          responsive: false,
-          animation: false,
-          plugins: {
-            legend: { display: false },
-            datalabels: { display: false },
-            title: { display: true, text: titulo, font: { size: 14, weight: 'bold' } }
-          },
+          responsive: false, animation: false,
+          plugins: { legend: { display: false }, datalabels: { display: false }, title: { display: true, text: titulo, font: { size: 14, weight: 'bold' } } },
           scales: { y: { beginAtZero: true } }
         }
       });
-
       const imgData = canvas.toDataURL('image/png', 1.0);
       chart.destroy();
       return imgData;
@@ -853,7 +845,7 @@
 
     async function exportarReportePDF() {
       if (!esUsuarioAdmin()) {
-        alert('Acceso restringido: solo los usuarios administradores pueden generar reportes PDF.');
+        alert('Acceso restringido: los usuarios invitados no pueden generar reportes PDF.');
         return;
       }
       if (!window.jspdf || !window.jspdf.jsPDF) {
@@ -871,6 +863,7 @@
 
         const filtroTxt = document.getElementById('lblFiltroActual').innerText;
         const fechaTxt = new Date().toLocaleDateString('es-HN');
+        const rolTxt = obtenerRolUsuario();
 
         const totalFincas = fincasFiltradasActuales.length;
         const totalAreaMz = fincasFiltradasActuales.reduce((a, f) => a + f.areaMz, 0);
@@ -880,85 +873,96 @@
         const totalLbs = fincasFiltradasActuales.reduce((a, f) => a + f.produccionLbs, 0);
         const totalPlanilla = fincasFiltradasActuales.reduce((a, f) => a + f.pagosLpsAnual, 0);
 
-        // Página 1: Encabezado
+        const fincasOrdenadas = [...fincasFiltradasActuales].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+
+        // Encabezado Página 1
         doc.setFillColor(27, 77, 62);
         doc.rect(0, 0, 842, 62, 'F');
         doc.setTextColor(255, 255, 255);
         doc.setFontSize(15);
         doc.text('REPORTE ESTADÍSTICO - PROYECTO NACIONAL DE AGUACATES (HONDURAS)', 36, 27);
         doc.setFontSize(10);
-        doc.text(`Filtro: ${filtroTxt}  |  Fecha: ${fechaTxt}  |  Rol: Administrador`, 36, 46);
+        doc.text(`Filtro: ${filtroTxt}  |  Fecha: ${fechaTxt}  |  Usuario/Rol: ${rolTxt}`, 36, 46);
 
-        // Resumen ejecutivo
-        ejecutarAutoTable(doc, {
-          startY: 74,
-          head: [['Fincas', 'Área (mz)', 'Área (ha)', 'Plantas Prod.', 'Plantas Desarr.', 'Prod. Est. (lbs)', 'Planilla Anual (Lps)']],
-          body: [[
-            totalFincas.toLocaleString('es-HN'),
-            totalAreaMz.toFixed(2),
-            totalAreaHa.toFixed(2),
-            prod.toLocaleString('es-HN'),
-            des.toLocaleString('es-HN'),
-            totalLbs.toLocaleString('es-HN'),
-            'L. ' + totalPlanilla.toLocaleString('es-HN', { minimumFractionDigits: 2 })
-          ]],
-          styles: { fontSize: 8.5, cellPadding: 4, halign: 'center' },
-          headStyles: { fillColor: [45, 106, 79] }
-        });
+        if (tieneAutoTable(doc)) {
+          ejecutarAutoTable(doc, {
+            startY: 74,
+            head: [['Fincas', 'Área (mz)', 'Área (ha)', 'Plantas Prod.', 'Plantas Desarr.', 'Prod. Est. (lbs)', 'Planilla Anual (Lps)']],
+            body: [[
+              totalFincas.toLocaleString('es-HN'),
+              totalAreaMz.toFixed(2),
+              totalAreaHa.toFixed(2),
+              prod.toLocaleString('es-HN'),
+              des.toLocaleString('es-HN'),
+              totalLbs.toLocaleString('es-HN'),
+              'L. ' + totalPlanilla.toLocaleString('es-HN', { minimumFractionDigits: 2 })
+            ]],
+            styles: { fontSize: 8.5, cellPadding: 4, halign: 'center' },
+            headStyles: { fillColor: [45, 106, 79] }
+          });
 
-        // Gráficas
-        const razas = ['Hass', 'Antillano', 'Criollo'];
-        const conteoRazas = razas.map(r => fincasFiltradasActuales.filter(f => f.variedad === r).length);
-        const imgRazas = await crearGraficaBase64(razas, conteoRazas, 'Fincas por Raza (Filtro Activo)', ['#1b4d3e', '#d4a373', '#588157']);
-        const imgPlantas = await crearGraficaBase64(['En Producción', 'En Desarrollo'], [prod, des], 'Estado de Plantas', ['#2d6a4f', '#ffb703']);
+          const razas = ['Hass', 'Antillano', 'Criollo'];
+          const conteoRazas = razas.map(r => fincasFiltradasActuales.filter(f => f.variedad === r).length);
+          const imgRazas = await crearGraficaBase64(razas, conteoRazas, 'Fincas por Raza (Filtro Activo)', ['#1b4d3e', '#d4a373', '#588157']);
+          const imgPlantas = await crearGraficaBase64(['En Producción', 'En Desarrollo'], [prod, des], 'Estado de Plantas', ['#2d6a4f', '#ffb703']);
 
-        const yGraficas = doc.lastAutoTable.finalY + 12;
-        doc.addImage(imgRazas, 'PNG', 36, yGraficas, 370, 135);
-        doc.addImage(imgPlantas, 'PNG', 430, yGraficas, 370, 135);
+          const yGraficas = doc.lastAutoTable.finalY + 12;
+          if (imgRazas) doc.addImage(imgRazas, 'PNG', 36, yGraficas, 370, 135);
+          if (imgPlantas) doc.addImage(imgPlantas, 'PNG', 430, yGraficas, 370, 135);
 
-        // Ranking municipal
-        const filasRanking = Array.from(document.querySelectorAll('#tbodyRanking tr')).map(tr =>
-          Array.from(tr.children).map(td => td.innerText.trim())
-        );
+          const filasRanking = Array.from(document.querySelectorAll('#tbodyRanking tr')).map(tr =>
+            Array.from(tr.children).map(td => td.innerText.trim())
+          );
 
-        ejecutarAutoTable(doc, {
-          startY: yGraficas + 148,
-          head: [['#', 'Depto.', 'Municipio', 'Fincas', 'Área (mz)', 'Prod.', 'Desarr.', 'Riego', 'Fuente', 'TP', 'TT', 'Planilla (Lps)']],
-          body: filasRanking,
-          styles: { fontSize: 7.5, cellPadding: 3 },
-          headStyles: { fillColor: [27, 77, 62] }
-        });
+          ejecutarAutoTable(doc, {
+            startY: yGraficas + 148,
+            head: [['#', 'Depto.', 'Municipio', 'Fincas', 'Área (mz)', 'Prod.', 'Desarr.', 'Riego', 'Fuente', 'TP', 'TT', 'Planilla (Lps)']],
+            body: filasRanking,
+            styles: { fontSize: 7.5, cellPadding: 3 },
+            headStyles: { fillColor: [27, 77, 62] }
+          });
 
-        // Página 2: Detalle de fincas filtradas por nombre del productor
-        doc.addPage('a4', 'landscape');
-        doc.setFillColor(27, 77, 62);
-        doc.rect(0, 0, 842, 52, 'F');
-        doc.setTextColor(255, 255, 255);
-        doc.setFontSize(13);
-        doc.text('DETALLE DE FINCAS FILTRADAS (ORDEN ALFABÉTICO POR PRODUCTOR)', 36, 24);
-        doc.setFontSize(9.5);
-        doc.text(`Filtro: ${filtroTxt}  |  Total fincas: ${totalFincas}`, 36, 40);
+          // Página 2: Detalle por productor
+          doc.addPage('a4', 'landscape');
+          doc.setFillColor(27, 77, 62);
+          doc.rect(0, 0, 842, 52, 'F');
+          doc.setTextColor(255, 255, 255);
+          doc.setFontSize(13);
+          doc.text('DETALLE DE FINCAS FILTRADAS (ORDEN ALFABÉTICO POR PRODUCTOR)', 36, 24);
+          doc.setFontSize(9.5);
+          doc.text(`Filtro: ${filtroTxt}  |  Total fincas: ${totalFincas}`, 36, 40);
 
-        const fincasOrdenadas = [...fincasFiltradasActuales].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
-        const filasDetalle = fincasOrdenadas.map((f, i) => [
-          i + 1,
-          f.nombre,
-          f.departamento,
-          f.municipio,
-          f.variedad,
-          f.areaMz.toFixed(2),
-          f.plantasProduccion.toLocaleString('es-HN'),
-          f.tieneRiego ? `Sí (${f.tipoRiego})` : 'No',
-          f.produccionLbs.toLocaleString('es-HN')
-        ]);
+          const filasDetalle = fincasOrdenadas.map((f, i) => [
+            i + 1,
+            f.nombre,
+            f.departamento,
+            f.municipio,
+            f.variedad,
+            f.areaMz.toFixed(2),
+            f.plantasProduccion.toLocaleString('es-HN'),
+            f.tieneRiego ? `Sí (${f.tipoRiego})` : 'No',
+            f.produccionLbs.toLocaleString('es-HN')
+          ]);
 
-        ejecutarAutoTable(doc, {
-          startY: 66,
-          head: [['#', 'Productor', 'Departamento', 'Municipio', 'Raza', 'Área (mz)', 'Plantas Prod.', 'Riego', 'Prod. (lbs)']],
-          body: filasDetalle,
-          styles: { fontSize: 7.5, cellPadding: 3 },
-          headStyles: { fillColor: [45, 106, 79] }
-        });
+          ejecutarAutoTable(doc, {
+            startY: 66,
+            head: [['#', 'Productor', 'Departamento', 'Municipio', 'Raza', 'Área (mz)', 'Plantas Prod.', 'Riego', 'Prod. (lbs)']],
+            body: filasDetalle,
+            styles: { fontSize: 7.5, cellPadding: 3 },
+            headStyles: { fillColor: [45, 106, 79] }
+          });
+        } else {
+          // Fallback si autoTable no cargó
+          doc.setTextColor(33, 37, 41);
+          doc.setFontSize(11);
+          doc.text(`Fincas: ${totalFincas} | Área: ${totalAreaMz.toFixed(2)} mz (${totalAreaHa.toFixed(2)} ha) | Prod.: ${totalLbs.toLocaleString('es-HN')} lbs`, 36, 90);
+          let y = 120;
+          fincasOrdenadas.forEach((f, i) => {
+            if (y > 540) { doc.addPage('a4', 'landscape'); y = 48; }
+            doc.text(`${i + 1}. ${f.nombre} - ${f.departamento}/${f.municipio} - ${f.variedad} - ${f.areaMz.toFixed(2)} mz`, 36, y);
+            y += 16;
+          });
+        }
 
         const slug = filtroTxt.toLowerCase().replace(/[^a-z0-9]+/g, '_');
         doc.save(`reporte_aguacate_${slug}_${fechaTxt.replace(/\//g, '-')}.pdf`);
