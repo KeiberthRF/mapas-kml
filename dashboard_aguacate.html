@@ -213,7 +213,6 @@
 
     <!-- SECCIÓN 1: Tarjetas KPI Principales (Arriba) -->
     <div class="row g-3 mb-3">
-      <!-- KPI Total Fincas -->
       <div class="col-md-3">
         <div class="kpi-card kpi-card-clickable" onclick="mostrarModalFincasRazas()" title="Ver distribución detallada de fincas por razas">
           <div class="kpi-title"><i class="fa-solid fa-house-chimney-window me-1"></i> Total Fincas / Productores <i class="fa-solid fa-circle-info float-end text-success"></i></div>
@@ -222,7 +221,6 @@
         </div>
       </div>
 
-      <!-- KPI Área Total Cultivada -->
       <div class="col-md-3">
         <div class="kpi-card kpi-card-clickable" onclick="mostrarModalAreaRazas()" title="Ver desglose de área y plantas por razas">
           <div class="kpi-title"><i class="fa-solid fa-vector-square me-1"></i> Área Total cultivada <i class="fa-solid fa-circle-info float-end text-success"></i></div>
@@ -235,7 +233,6 @@
         </div>
       </div>
 
-      <!-- KPI Total Plantas -->
       <div class="col-md-3">
         <div class="kpi-card kpi-card-clickable" onclick="mostrarModalPlantasDetalle()" title="Ver gráfico de desarrollo vegetal">
           <div class="kpi-title"><i class="fa-solid fa-tree me-1"></i> Total Plantas <i class="fa-solid fa-circle-info float-end text-success"></i></div>
@@ -244,7 +241,6 @@
         </div>
       </div>
 
-      <!-- KPI Producción Estimada -->
       <div class="col-md-3">
         <div class="kpi-card kpi-card-clickable" onclick="mostrarModalProduccionRazas()" title="Ver producción por razas (Lbs y Unidades)">
           <div class="kpi-title"><i class="fa-solid fa-weight-hanging me-1"></i> Producción Est. (Lbs) <i class="fa-solid fa-circle-info float-end text-success"></i></div>
@@ -256,21 +252,18 @@
 
     <!-- SECCIÓN 2: Tarjetas Slides Secundarias (Abajo) -->
     <div class="metrics-slider-container">
-      <!-- Slide Fincas Con Riego -->
       <div class="metric-slide-card metric-slide-card-clickable" onclick="mostrarModalConRiegoDetalle()" title="Ver listado de fincas con riego">
         <div class="kpi-title"><i class="fa-solid fa-droplet me-1 text-primary"></i> Fincas con Riego <i class="fa-solid fa-circle-info float-end text-primary"></i></div>
         <div class="kpi-value" id="slideRiego">0</div>
         <span class="kpi-subtitle-style" id="slideRiegoSub"><i class="fa-solid fa-arrow-pointer me-1 text-primary"></i>0.0% con sistema</span>
       </div>
 
-      <!-- Slide Sin Riego / Potencial -->
       <div class="metric-slide-card metric-slide-card-clickable" style="border-top-color: var(--hass-ripe-gold);" onclick="mostrarModalSinRiegoDetalle()" title="Ver listado detallado alfabético">
         <div class="kpi-title"><i class="fa-solid fa-water me-1 text-warning"></i> Fincas Sin Riego <i class="fa-solid fa-circle-info float-end text-warning"></i></div>
         <div class="kpi-value" id="slideSinRiegoTotal">0</div>
         <span class="kpi-subtitle-style text-dark fw-bold" id="slideFuenteAguaSub">0 fincas con fuente de agua para riego</span>
       </div>
 
-      <!-- Slide Mano de Obra -->
       <div class="metric-slide-card metric-slide-card-clickable" onclick="mostrarModalManoObraDetalle()" title="Ver análisis económico de mano de obra">
         <div class="kpi-title"><i class="fa-solid fa-users me-1 text-success"></i> Mano de Obra Total <i class="fa-solid fa-circle-info float-end text-success"></i></div>
         <div class="kpi-value" id="slideTrabajadores">0</div>
@@ -278,7 +271,6 @@
         <span class="kpi-subtitle-style d-block" id="slideTrabTemp">Trabajadores Temporales: 0</span>
       </div>
 
-      <!-- Slide Inversión Planilla Anual -->
       <div class="metric-slide-card metric-slide-card-clickable" style="border-top-color: #2b9348;" onclick="mostrarModalPlanillaDetalle()" title="Ver desglose por departamento y municipio">
         <div class="kpi-title"><i class="fa-solid fa-money-bill-wave me-1 text-success"></i> Inversión Planilla Anual <i class="fa-solid fa-circle-info float-end text-success"></i></div>
         <div class="kpi-value" id="slidePagos" style="font-size: 1.2rem;">L. 0.00</div>
@@ -315,9 +307,7 @@
 
   </div>
 
-  <!-- MODALES EMERGENTES -->
-
-  <!-- 1. Modal Fincas por Raza (KPI 1) -->
+  <!-- MODALES EMERGENTES (sin cambios) -->
   <div class="modal fade" id="modalFincasRazas" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-md modal-dialog-centered">
       <div class="modal-content shadow">
@@ -328,18 +318,13 @@
         <div class="modal-body text-center">
           <p class="text-muted small mb-3">Conteo exacto de fincas registradas según la variedad o raza cultivada:</p>
           <div class="row mb-3 g-2" id="cardsFincasRazas"></div>
-          <div style="height: 220px;" class="d-flex justify-content-center">
-            <canvas id="chartFincasRazas"></canvas>
-          </div>
+          <div style="height: 220px;" class="d-flex justify-content-center"><canvas id="chartFincasRazas"></canvas></div>
         </div>
-        <div class="modal-footer bg-light">
-          <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Cerrar</button>
-        </div>
+        <div class="modal-footer bg-light"><button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Cerrar</button></div>
       </div>
     </div>
   </div>
 
-  <!-- 2. Modal Área Cultivada y Plantas por Raza -->
   <div class="modal fade" id="modalAreaRazas" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content shadow">
@@ -352,34 +337,19 @@
             <div class="col-md-7">
               <div class="table-responsive">
                 <table class="table table-sm table-bordered align-middle text-center">
-                  <thead class="table-dark">
-                    <tr>
-                      <th>Raza</th>
-                      <th>Área (mz / ha)</th>
-                      <th>Total Plantas</th>
-                      <th>En Prod.</th>
-                      <th>En Desarr.</th>
-                    </tr>
-                  </thead>
+                  <thead class="table-dark"><tr><th>Raza</th><th>Área (mz / ha)</th><th>Total Plantas</th><th>En Prod.</th><th>En Desarr.</th></tr></thead>
                   <tbody id="tbodyModalAreaRazas"></tbody>
                 </table>
               </div>
             </div>
-            <div class="col-md-5">
-              <div style="height: 250px;">
-                <canvas id="chartAreaRazas"></canvas>
-              </div>
-            </div>
+            <div class="col-md-5"><div style="height: 250px;"><canvas id="chartAreaRazas"></canvas></div></div>
           </div>
         </div>
-        <div class="modal-footer bg-light">
-          <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Cerrar</button>
-        </div>
+        <div class="modal-footer bg-light"><button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Cerrar</button></div>
       </div>
     </div>
   </div>
 
-  <!-- 3. Modal Total Plantas Desarrollo -->
   <div class="modal fade" id="modalPlantasDetalle" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-md modal-dialog-centered">
       <div class="modal-content shadow">
@@ -389,31 +359,16 @@
         </div>
         <div class="modal-body">
           <div class="row text-center mb-3">
-            <div class="col-6">
-              <div class="p-2 border rounded bg-light shadow-sm">
-                <span class="d-block text-muted small fw-bold">EN PRODUCCIÓN</span>
-                <span class="fs-5 fw-bold text-success" id="lblPlantasProdModal">0</span>
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="p-2 border rounded bg-light shadow-sm">
-                <span class="d-block text-muted small fw-bold">EN DESARROLLO</span>
-                <span class="fs-5 fw-bold text-warning" id="lblPlantasDesModal">0</span>
-              </div>
-            </div>
+            <div class="col-6"><div class="p-2 border rounded bg-light shadow-sm"><span class="d-block text-muted small fw-bold">EN PRODUCCIÓN</span><span class="fs-5 fw-bold text-success" id="lblPlantasProdModal">0</span></div></div>
+            <div class="col-6"><div class="p-2 border rounded bg-light shadow-sm"><span class="d-block text-muted small fw-bold">EN DESARROLLO</span><span class="fs-5 fw-bold text-warning" id="lblPlantasDesModal">0</span></div></div>
           </div>
-          <div style="height: 240px;">
-            <canvas id="chartPlantasEstado"></canvas>
-          </div>
+          <div style="height: 240px;"><canvas id="chartPlantasEstado"></canvas></div>
         </div>
-        <div class="modal-footer bg-light">
-          <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Cerrar</button>
-        </div>
+        <div class="modal-footer bg-light"><button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Cerrar</button></div>
       </div>
     </div>
   </div>
 
-  <!-- 4. Modal Producción por Razas (Lbs y Unidades) -->
   <div class="modal fade" id="modalProduccionRazas" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content shadow">
@@ -424,26 +379,17 @@
         <div class="modal-body">
           <div class="table-responsive">
             <table class="table table-bordered align-middle text-center m-0">
-              <thead class="table-dark">
-                <tr>
-                  <th>Raza / Variedad</th>
-                  <th>Producción 2025 (Libras)</th>
-                  <th>Producción (Unidades Cosechadas)</th>
-                </tr>
-              </thead>
+              <thead class="table-dark"><tr><th>Raza / Variedad</th><th>Producción 2025 (Libras)</th><th>Producción (Unidades Cosechadas)</th></tr></thead>
               <tbody id="tbodyProduccionRazas"></tbody>
               <tfoot class="table-secondary fw-bold text-center" id="tfootProduccionRazas"></tfoot>
             </table>
           </div>
         </div>
-        <div class="modal-footer bg-light">
-          <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Cerrar</button>
-        </div>
+        <div class="modal-footer bg-light"><button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Cerrar</button></div>
       </div>
     </div>
   </div>
 
-  <!-- 5. Modal Fincas CON Riego -->
   <div class="modal fade" id="modalDetalleConRiego" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
       <div class="modal-content shadow">
@@ -454,27 +400,16 @@
         <div class="modal-body p-3">
           <div class="table-responsive">
             <table class="table table-hover align-middle mb-0 table-modal-fixed">
-              <thead class="table-success text-success">
-                <tr>
-                  <th class="py-2">Productor</th>
-                  <th class="py-2">Departamento</th>
-                  <th class="py-2">Municipio</th>
-                  <th class="py-2">Área (mz)</th>
-                  <th class="py-2 text-center">Tipo de Riego</th>
-                </tr>
-              </thead>
+              <thead class="table-success text-success"><tr><th class="py-2">Productor</th><th class="py-2">Departamento</th><th class="py-2">Municipio</th><th class="py-2">Área (mz)</th><th class="py-2 text-center">Tipo de Riego</th></tr></thead>
               <tbody id="modalCuerpoConRiego"></tbody>
             </table>
           </div>
         </div>
-        <div class="modal-footer bg-light py-2">
-          <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Cerrar</button>
-        </div>
+        <div class="modal-footer bg-light py-2"><button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Cerrar</button></div>
       </div>
     </div>
   </div>
 
-  <!-- 6. Modal Fincas SIN Riego -->
   <div class="modal fade" id="modalDetalleSinRiego" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
       <div class="modal-content shadow">
@@ -485,27 +420,16 @@
         <div class="modal-body p-3">
           <div class="table-responsive">
             <table class="table table-hover align-middle mb-0 table-modal-fixed">
-              <thead class="table-warning">
-                <tr>
-                  <th class="py-2">Productor</th>
-                  <th class="py-2">Departamento</th>
-                  <th class="py-2">Municipio</th>
-                  <th class="py-2 text-center">Estado de Fuente de Agua</th>
-                  <th class="py-2">Área (mz)</th>
-                </tr>
-              </thead>
+              <thead class="table-warning"><tr><th class="py-2">Productor</th><th class="py-2">Departamento</th><th class="py-2">Municipio</th><th class="py-2 text-center">Estado de Fuente de Agua</th><th class="py-2">Área (mz)</th></tr></thead>
               <tbody id="modalCuerpoSinRiego"></tbody>
             </table>
           </div>
         </div>
-        <div class="modal-footer bg-light py-2">
-          <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Cerrar</button>
-        </div>
+        <div class="modal-footer bg-light py-2"><button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Cerrar</button></div>
       </div>
     </div>
   </div>
 
-  <!-- 7. Modal Mano de Obra Económica -->
   <div class="modal fade" id="modalManoObraDetalle" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content shadow">
@@ -518,50 +442,27 @@
             <div class="col-md-6">
               <div class="card p-3 shadow-sm border-0 bg-light mb-2">
                 <h6 class="fw-bold text-success"><i class="fa-solid fa-user-check me-1"></i> Trabajadores PERMANENTES</h6>
-                <div class="d-flex justify-content-between">
-                  <span>Cantidad:</span> <strong id="lblMoPermCant">0</strong>
-                </div>
-                <div class="d-flex justify-content-between">
-                  <span>Días laborados/año:</span> <strong>300 días</strong>
-                </div>
-                <div class="d-flex justify-content-between text-success">
-                  <span>Inversión Anual:</span> <strong id="lblMoPermMonto">L. 0.00</strong>
-                </div>
-                <div class="d-flex justify-content-between text-muted small mt-1">
-                  <span>Participación Planilla:</span> <strong id="lblMoPermPct">0%</strong>
-                </div>
+                <div class="d-flex justify-content-between"><span>Cantidad:</span> <strong id="lblMoPermCant">0</strong></div>
+                <div class="d-flex justify-content-between"><span>Días laborados/año:</span> <strong>300 días</strong></div>
+                <div class="d-flex justify-content-between text-success"><span>Inversión Anual:</span> <strong id="lblMoPermMonto">L. 0.00</strong></div>
+                <div class="d-flex justify-content-between text-muted small mt-1"><span>Participación Planilla:</span> <strong id="lblMoPermPct">0%</strong></div>
               </div>
               <div class="card p-3 shadow-sm border-0 bg-light">
                 <h6 class="fw-bold text-warning"><i class="fa-solid fa-user-clock me-1"></i> Trabajadores TEMPORALES</h6>
-                <div class="d-flex justify-content-between">
-                  <span>Cantidad:</span> <strong id="lblMoTempCant">0</strong>
-                </div>
-                <div class="d-flex justify-content-between">
-                  <span>Días laborados/año:</span> <strong>75 días</strong>
-                </div>
-                <div class="d-flex justify-content-between text-warning">
-                  <span>Inversión Anual:</span> <strong id="lblMoTempMonto">L. 0.00</strong>
-                </div>
-                <div class="d-flex justify-content-between text-muted small mt-1">
-                  <span>Participación Planilla:</span> <strong id="lblMoTempPct">0%</strong>
-                </div>
+                <div class="d-flex justify-content-between"><span>Cantidad:</span> <strong id="lblMoTempCant">0</strong></div>
+                <div class="d-flex justify-content-between"><span>Días laborados/año:</span> <strong>75 días</strong></div>
+                <div class="d-flex justify-content-between text-warning"><span>Inversión Anual:</span> <strong id="lblMoTempMonto">L. 0.00</strong></div>
+                <div class="d-flex justify-content-between text-muted small mt-1"><span>Participación Planilla:</span> <strong id="lblMoTempPct">0%</strong></div>
               </div>
             </div>
-            <div class="col-md-6">
-              <div style="height: 220px;">
-                <canvas id="chartManoObra"></canvas>
-              </div>
-            </div>
+            <div class="col-md-6"><div style="height: 220px;"><canvas id="chartManoObra"></canvas></div></div>
           </div>
         </div>
-        <div class="modal-footer bg-light">
-          <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Cerrar</button>
-        </div>
+        <div class="modal-footer bg-light"><button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Cerrar</button></div>
       </div>
     </div>
   </div>
 
-  <!-- 8. Modal Inversión Planilla -->
   <div class="modal fade" id="modalPlanillaDetalle" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
       <div class="modal-content shadow">
@@ -580,14 +481,7 @@
             <div class="tab-pane fade show active" id="nav-depto" role="tabpanel">
               <div class="table-responsive">
                 <table class="table table-sm table-striped align-middle table-modal-fixed">
-                  <thead class="table-dark">
-                    <tr>
-                      <th>Departamento</th>
-                      <th class="text-center">Trab. Perm.</th>
-                      <th class="text-center">Trab. Temp.</th>
-                      <th class="text-end">Monto Total Anual (Lps)</th>
-                    </tr>
-                  </thead>
+                  <thead class="table-dark"><tr><th>Departamento</th><th class="text-center">Trab. Perm.</th><th class="text-center">Trab. Temp.</th><th class="text-end">Monto Total Anual (Lps)</th></tr></thead>
                   <tbody id="tbodyPlanillaDepto"></tbody>
                   <tfoot class="table-secondary fw-bold" id="tfootPlanillaDepto"></tfoot>
                 </table>
@@ -596,15 +490,7 @@
             <div class="tab-pane fade" id="nav-muni" role="tabpanel">
               <div class="table-responsive">
                 <table class="table table-sm table-striped align-middle table-modal-fixed">
-                  <thead class="table-dark">
-                    <tr>
-                      <th>Departamento</th>
-                      <th>Municipio</th>
-                      <th class="text-center">Trab. Perm.</th>
-                      <th class="text-center">Trab. Temp.</th>
-                      <th class="text-end">Monto Total Anual (Lps)</th>
-                    </tr>
-                  </thead>
+                  <thead class="table-dark"><tr><th>Departamento</th><th>Municipio</th><th class="text-center">Trab. Perm.</th><th class="text-center">Trab. Temp.</th><th class="text-end">Monto Total Anual (Lps)</th></tr></thead>
                   <tbody id="tbodyPlanillaMuni"></tbody>
                   <tfoot class="table-secondary fw-bold" id="tfootPlanillaMuni"></tfoot>
                 </table>
@@ -612,9 +498,7 @@
             </div>
           </div>
         </div>
-        <div class="modal-footer bg-light">
-          <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Cerrar</button>
-        </div>
+        <div class="modal-footer bg-light"><button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Cerrar</button></div>
       </div>
     </div>
   </div>
@@ -633,12 +517,11 @@
     let chartPlantasInst = null;
     let chartMoInst = null;
 
-    // Registrar plugin de ChartDataLabels globalmente
     if (typeof ChartDataLabels !== 'undefined') {
       Chart.register(ChartDataLabels);
     }
 
-    // --- CONTROL DE ROL (SOLO ADMINISTRADORES PUEDEN EXPORTAR PDF) ---
+    // --- CONTROL DE ROL (SOLO ADMINISTRADORES) ---
     function obtenerRolUsuario() {
       const urlRol = new URLSearchParams(window.location.search).get('rol');
       if (urlRol) {
@@ -673,11 +556,8 @@
     }
 
     function cerrarDashboard() {
-      if (window.opener) {
-        window.close();
-      } else {
-        window.location.href = 'index.html';
-      }
+      if (window.opener) window.close();
+      else window.location.href = 'index.html';
     }
 
     function parseNumber(value) {
@@ -685,11 +565,8 @@
       let str = String(value).trim();
       if (!str) return 0;
       if (str.includes(',') && str.includes('.')) {
-        if (str.lastIndexOf('.') > str.lastIndexOf(',')) {
-          str = str.replace(/,/g, '');
-        } else {
-          str = str.replace(/\./g, '').replace(',', '.');
-        }
+        if (str.lastIndexOf('.') > str.lastIndexOf(',')) str = str.replace(/,/g, '');
+        else str = str.replace(/\./g, '').replace(',', '.');
       } else if (str.includes(',')) {
         str = str.replace(',', '.');
       }
@@ -703,7 +580,6 @@
       if (foundKey && props[foundKey] !== undefined && props[foundKey] !== null && String(props[foundKey]).trim() !== "") {
         return String(props[foundKey]).trim();
       }
-
       var desc = props.description || "";
       var strDesc = typeof desc === 'string' ? desc : (desc.value || "");
       if (strDesc) {
@@ -713,7 +589,6 @@
           let val = match[1].replace(/<[^>]+>/g, '').trim();
           if (val) return val;
         }
-
         var regexPlain = new RegExp(fieldName + "[:\\s]+([^<\\n]+)", "i");
         var matchPlain = strDesc.match(regexPlain);
         if (matchPlain && matchPlain[1]) {
@@ -749,43 +624,25 @@
               let nombreProductor = feature.properties.name || extractField(feature, "PRODUCTOR(A)") || extractField(feature, "productor") || "Productor sin nombre";
               let depto = extractField(feature, "DEPARTAMENTO") || extractField(feature, "depto") || "SIN DEPARTAMENTO";
               let muni = extractField(feature, "MUNICIPIO") || extractField(feature, "muni") || "SIN MUNICIPIO";
-
               let area = parseNumber(extractField(feature, "AREA EN MZ") || extractField(feature, "area"));
               let pProd = parseNumber(extractField(feature, "PLANTAS EN PRODUCCION") || extractField(feature, "plantas en produccion"));
               let totalPlantasVal = parseNumber(extractField(feature, "TOTAL PLANTAS") || extractField(feature, "total plantas"));
               let pDes = Math.max(0, totalPlantasVal - pProd);
-
-              let razaStr = extractField(feature, "RAZA");
-              let variedadStr = extractField(feature, "VARIEDAD");
-              let variedadLimpia = clasificarRaza(razaStr, variedadStr);
-
+              let variedadLimpia = clasificarRaza(extractField(feature, "RAZA"), extractField(feature, "VARIEDAD"));
               let prodLbs = parseNumber(extractField(feature, "LIBRAS COSECHADAS") || extractField(feature, "libras cosechadas"));
               let prodUni = parseNumber(extractField(feature, "UNIDADES COSECHADAS") || extractField(feature, "unidades cosechadas") || extractField(feature, "unidades cossechadas"));
-
               let valRiego = extractField(feature, "SISTEMA DE RIEGO") || extractField(feature, "tiene_riego");
               let tieneRiegoBool = valRiego.toLowerCase() === 'si' || valRiego === '1' || valRiego.toLowerCase() === 'true';
-
               let valFuente = extractField(feature, "FUENTE DE AGUA");
               let tieneFuenteAguaBool = !tieneRiegoBool && (valFuente.toLowerCase() === 'si' || valFuente === '1' || valFuente.toLowerCase() === 'true' || valFuente.toLowerCase() === 'rio' || valFuente.toLowerCase() === 'quebrada' || valFuente.toLowerCase() === 'pozo');
-
-              let permStr = extractField(feature, "CUANTOS TP");
-              let perm = parseNumber(permStr);
-              if (perm === 0 && extractField(feature, "TRABAJADORES PERMANENTES").toLowerCase() === 'si') {
-                perm = 1;
-              }
-
-              let tempStr = extractField(feature, "CUANTOS TT");
-              let temp = parseNumber(tempStr);
-              if (temp === 0 && extractField(feature, "TRANBAJADORES TEMPORALES ").toLowerCase() === 'si') {
-                temp = 1;
-              }
-
+              let perm = parseNumber(extractField(feature, "CUANTOS TP"));
+              if (perm === 0 && extractField(feature, "TRABAJADORES PERMANENTES").toLowerCase() === 'si') perm = 1;
+              let temp = parseNumber(extractField(feature, "CUANTOS TT"));
+              if (temp === 0 && extractField(feature, "TRANBAJADORES TEMPORALES ").toLowerCase() === 'si') temp = 1;
               let salarioDia = parseNumber(extractField(feature, "SALARIO POR DIA"));
               if (salarioDia <= 0) salarioDia = 250;
-
               let pagoPermAnual = perm * 300 * salarioDia;
               let pagoTempAnual = temp * 75 * salarioDia;
-              let pagoTotalAnual = pagoPermAnual + pagoTempAnual;
 
               datosFincas.push({
                 nombre: nombreProductor,
@@ -804,12 +661,11 @@
                 trabajadoresTemp: temp,
                 pagoPermAnual: pagoPermAnual,
                 pagoTempAnual: pagoTempAnual,
-                pagosLpsAnual: pagoTotalAnual,
+                pagosLpsAnual: pagoPermAnual + pagoTempAnual,
                 mesesCosecha: extractField(feature, "MESES DE COSECHA") || "Junio - Agosto"
               });
             });
           }
-
           inicializarFiltrosYURL();
         })
         .catch(err => {
@@ -822,21 +678,16 @@
       let depts = [...new Set(datosFincas.map(f => f.departamento))].sort();
       let selDept = document.getElementById('selDepartamento');
       selDept.innerHTML = '<option value="TODOS">-- Todos los Departamentos --</option>';
-      depts.forEach(d => {
-        selDept.innerHTML += `<option value="${d}">${d}</option>`;
-      });
+      depts.forEach(d => { selDept.innerHTML += `<option value="${d}">${d}</option>`; });
 
       const urlParams = new URLSearchParams(window.location.search);
       let deptoParam = urlParams.get('depto');
       let muniParam = urlParams.get('municipio');
 
-      if (deptoParam && deptoParam !== 'todos' && deptoParam !== 'TODOS') {
+      if (deptoParam && deptoParam.toUpperCase() !== 'TODOS') {
         let deptEncontrado = depts.find(d => d.toUpperCase() === deptoParam.toUpperCase());
-        if (deptEncontrado) {
-          selDept.value = deptEncontrado;
-        }
+        if (deptEncontrado) selDept.value = deptEncontrado;
       }
-
       actualizarMunicipios(muniParam);
       aplicarFiltros();
     }
@@ -850,18 +701,13 @@
       let deptSel = document.getElementById('selDepartamento').value;
       let selMuni = document.getElementById('selMunicipio');
       selMuni.innerHTML = '<option value="TODOS">-- Todos los Municipios --</option>';
-
       let filtrados = deptSel === 'TODOS' ? datosFincas : datosFincas.filter(f => f.departamento === deptSel);
       let munis = [...new Set(filtrados.map(f => f.municipio))].sort();
-      munis.forEach(m => {
-        selMuni.innerHTML += `<option value="${m}">${m}</option>`;
-      });
+      munis.forEach(m => { selMuni.innerHTML += `<option value="${m}">${m}</option>`; });
 
-      if (muniParamSeleccionado && muniParamSeleccionado !== 'todos' && muniParamSeleccionado !== 'TODOS') {
+      if (muniParamSeleccionado && muniParamSeleccionado.toUpperCase() !== 'TODOS') {
         let muniEncontrado = munis.find(m => m.toUpperCase() === muniParamSeleccionado.toUpperCase());
-        if (muniEncontrado) {
-          selMuni.value = muniEncontrado;
-        }
+        if (muniEncontrado) selMuni.value = muniEncontrado;
       }
     }
 
@@ -869,11 +715,10 @@
       let deptSel = document.getElementById('selDepartamento').value;
       let muniSel = document.getElementById('selMunicipio').value;
 
-      fincasFiltradasActuales = datosFincas.filter(f => {
-        let condDept = (deptSel === 'TODOS' || f.departamento === deptSel);
-        let condMuni = (muniSel === 'TODOS' || f.municipio === muniSel);
-        return condDept && condMuni;
-      });
+      fincasFiltradasActuales = datosFincas.filter(f =>
+        (deptSel === 'TODOS' || f.departamento === deptSel) &&
+        (muniSel === 'TODOS' || f.municipio === muniSel)
+      );
 
       document.getElementById('lblFiltroActual').innerText =
         deptSel === 'TODOS' ? 'Nacional (Todo el País)' : `${deptSel} ${muniSel !== 'TODOS' ? '/ ' + muniSel : ''}`;
@@ -883,7 +728,6 @@
 
     function renderizarDashboard(fincas) {
       let totalFincas = fincas.length;
-
       let conteoHass = fincas.filter(f => f.variedad === 'Hass').length;
       let conteoAntillano = fincas.filter(f => f.variedad === 'Antillano').length;
       let conteoCriollo = fincas.filter(f => f.variedad === 'Criollo').length;
@@ -897,22 +741,18 @@
 
       document.getElementById('kpiFincas').innerText = totalFincas.toLocaleString('es-HN');
       document.getElementById('kpiFincasSub').innerHTML = `<i class="fa-solid fa-chart-pie me-1 text-success"></i>Hass: ${conteoHass} | Antillano: ${conteoAntillano} | Criollo: ${conteoCriollo}`;
-
       document.getElementById('kpiArea').innerText = totalAreaMz.toLocaleString('es-HN', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " mz";
       document.getElementById('kpiAreaHa').innerText = totalAreaHa.toLocaleString('es-HN', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " ha";
 
       let pctProd = totalPlantas > 0 ? ((totalPlantasProd / totalPlantas) * 100).toFixed(1) : "0";
       let pctDes = totalPlantas > 0 ? ((totalPlantasDes / totalPlantas) * 100).toFixed(1) : "0";
-
       document.getElementById('kpiPlantas').innerText = totalPlantas.toLocaleString('es-HN');
       document.getElementById('kpiPlantasSub').innerHTML = `<i class="fa-solid fa-seedling me-1 text-success"></i>En Producción: ${totalPlantasProd.toLocaleString('es-HN')} (${pctProd}%) | En Desarrollo: ${totalPlantasDes.toLocaleString('es-HN')} (${pctDes}%)`;
-
       document.getElementById('kpiProduccion').innerText = totalProdLbs.toLocaleString('es-HN') + " lbs";
 
       let fincasConRiego = fincas.filter(f => f.tieneRiego).length;
       let fincasSinRiegoTotal = fincas.filter(f => !f.tieneRiego).length;
       let fincasSinRiegoConFuente = fincas.filter(f => !f.tieneRiego && f.fuenteAguaSinRiego).length;
-
       let totalTrabPerm = fincas.reduce((acc, f) => acc + f.trabajadoresPerm, 0);
       let totalTrabTemp = fincas.reduce((acc, f) => acc + f.trabajadoresTemp, 0);
       let totalPagosAnual = fincas.reduce((acc, f) => acc + f.pagosLpsAnual, 0);
@@ -920,72 +760,45 @@
       let pctRiego = totalFincas > 0 ? ((fincasConRiego / totalFincas) * 100).toFixed(1) : "0";
       document.getElementById('slideRiego').innerText = fincasConRiego;
       document.getElementById('slideRiegoSub').innerHTML = `<i class="fa-solid fa-arrow-pointer me-1 text-primary"></i>${pctRiego}% con sistema`;
-
       document.getElementById('slideSinRiegoTotal').innerText = fincasSinRiegoTotal;
       document.getElementById('slideFuenteAguaSub').innerText = `${fincasSinRiegoConFuente} fincas con fuente de agua para riego`;
-
       document.getElementById('slideTrabajadores').innerText = (totalTrabPerm + totalTrabTemp).toLocaleString('es-HN');
       document.getElementById('slideTrabPerm').innerText = `Trabajadores Permanentes: ${totalTrabPerm}`;
       document.getElementById('slideTrabTemp').innerText = `Trabajadores Temporales: ${totalTrabTemp}`;
-
       document.getElementById('slidePagos').innerText = "L. " + totalPagosAnual.toLocaleString('es-HN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 
       let municipiosMap = {};
       fincas.forEach(f => {
         let key = `${f.departamento}|${f.municipio}`;
         if (!municipiosMap[key]) {
-          municipiosMap[key] = {
-            departamento: f.departamento,
-            municipio: f.municipio,
-            fincas: 0,
-            areaMz: 0,
-            plantasProd: 0,
-            plantasDes: 0,
-            conRiego: 0,
-            sinRiegoConFuente: 0,
-            trabPerm: 0,
-            trabTemp: 0,
-            pagosLps: 0
-          };
+          municipiosMap[key] = { departamento: f.departamento, municipio: f.municipio, fincas: 0, areaMz: 0, plantasProd: 0, plantasDes: 0, conRiego: 0, sinRiegoConFuente: 0, trabPerm: 0, trabTemp: 0, pagosLps: 0 };
         }
         let m = municipiosMap[key];
-        m.fincas++;
-        m.areaMz += f.areaMz;
-        m.plantasProd += f.plantasProduccion;
-        m.plantasDes += f.plantasDesarrollo;
-        if (f.tieneRiego) m.conRiego++;
-        else if (f.fuenteAguaSinRiego) m.sinRiegoConFuente++;
-        m.trabPerm += f.trabajadoresPerm;
-        m.trabTemp += f.trabajadoresTemp;
-        m.pagosLps += f.pagosLpsAnual;
+        m.fincas++; m.areaMz += f.areaMz; m.plantasProd += f.plantasProduccion; m.plantasDes += f.plantasDesarrollo;
+        if (f.tieneRiego) m.conRiego++; else if (f.fuenteAguaSinRiego) m.sinRiegoConFuente++;
+        m.trabPerm += f.trabajadoresPerm; m.trabTemp += f.trabajadoresTemp; m.pagosLps += f.pagosLpsAnual;
       });
 
       let listaMunicipios = Object.values(municipiosMap).sort((a, b) => b.areaMz - a.areaMz);
-
       let tbody = document.getElementById('tbodyRanking');
-      tbody.innerHTML = '';
+      tbody.innerHTML = listaMunicipios.map((m, idx) => `
+        <tr>
+          <td class="text-center"><span class="rank-badge">${idx + 1}</span></td>
+          <td><strong>${m.departamento}</strong></td>
+          <td>${m.municipio}</td>
+          <td class="text-center">${m.fincas.toLocaleString('es-HN')}</td>
+          <td class="text-end fw-bold">${m.areaMz.toLocaleString('es-HN', {minimumFractionDigits: 2})}</td>
+          <td class="text-end">${m.plantasProd.toLocaleString('es-HN')}</td>
+          <td class="text-end">${m.plantasDes.toLocaleString('es-HN')}</td>
+          <td class="text-center"><span class="badge bg-success">${m.conRiego}</span></td>
+          <td class="text-center"><span class="badge bg-warning text-dark">${m.sinRiegoConFuente}</span></td>
+          <td class="text-center">${m.trabPerm}</td>
+          <td class="text-center">${m.trabTemp}</td>
+          <td class="text-end">L. ${m.pagosLps.toLocaleString('es-HN', {minimumFractionDigits: 2})}</td>
+        </tr>
+      `).join('');
 
-      listaMunicipios.forEach((m, idx) => {
-        tbody.innerHTML += `
-          <tr>
-            <td class="text-center"><span class="rank-badge">${idx + 1}</span></td>
-            <td><strong>${m.departamento}</strong></td>
-            <td>${m.municipio}</td>
-            <td class="text-center">${m.fincas.toLocaleString('es-HN')}</td>
-            <td class="text-end fw-bold">${m.areaMz.toLocaleString('es-HN', {minimumFractionDigits: 2})}</td>
-            <td class="text-end">${m.plantasProd.toLocaleString('es-HN')}</td>
-            <td class="text-end">${m.plantasDes.toLocaleString('es-HN')}</td>
-            <td class="text-center"><span class="badge bg-success">${m.conRiego}</span></td>
-            <td class="text-center"><span class="badge bg-warning text-dark">${m.sinRiegoConFuente}</span></td>
-            <td class="text-center">${m.trabPerm}</td>
-            <td class="text-center">${m.trabTemp}</td>
-            <td class="text-end">L. ${m.pagosLps.toLocaleString('es-HN', {minimumFractionDigits: 2})}</td>
-          </tr>
-        `;
-      });
-
-      let tfoot = document.getElementById('tfootRanking');
-      tfoot.innerHTML = `
+      document.getElementById('tfootRanking').innerHTML = `
         <tr>
           <td colspan="3">TOTAL CONSOLIDADO</td>
           <td>${totalFincas.toLocaleString('es-HN')}</td>
@@ -1001,7 +814,17 @@
       `;
     }
 
-    // --- GENERACIÓN DE REPORTE PDF (DISEÑO 1 + GRÁFICAS) ---
+    // --- GENERACIÓN DE REPORTE PDF (PÁG 1: RESUMEN + GRÁFICAS + RANKING | PÁG 2: DETALLE POR PRODUCTOR) ---
+    function ejecutarAutoTable(doc, options) {
+      if (typeof doc.autoTable === 'function') {
+        doc.autoTable(options);
+      } else if (typeof window.jspdfAutoTable === 'function') {
+        window.jspdfAutoTable(doc, options);
+      } else {
+        throw new Error('No se cargó el plugin jspdf-autotable.');
+      }
+    }
+
     async function crearGraficaBase64(labels, data, titulo, colores) {
       const canvas = document.createElement('canvas');
       canvas.width = 700;
@@ -1010,10 +833,7 @@
 
       const chart = new Chart(ctx, {
         type: 'bar',
-        data: {
-          labels,
-          datasets: [{ label: titulo, data, backgroundColor: colores, borderRadius: 4 }]
-        },
+        data: { labels, datasets: [{ label: titulo, data, backgroundColor: colores, borderRadius: 4 }] },
         options: {
           responsive: false,
           animation: false,
@@ -1036,76 +856,116 @@
         alert('Acceso restringido: solo los usuarios administradores pueden generar reportes PDF.');
         return;
       }
-      if (!window.jspdf || !fincasFiltradasActuales.length) {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert('Error: no se cargó la librería jsPDF.');
+        return;
+      }
+      if (!fincasFiltradasActuales.length) {
         alert('No hay datos filtrados para generar el reporte.');
         return;
       }
 
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
 
-      const filtroTxt = document.getElementById('lblFiltroActual').innerText;
-      const fechaTxt = new Date().toLocaleDateString('es-HN');
+        const filtroTxt = document.getElementById('lblFiltroActual').innerText;
+        const fechaTxt = new Date().toLocaleDateString('es-HN');
 
-      const totalFincas = fincasFiltradasActuales.length;
-      const totalAreaMz = fincasFiltradasActuales.reduce((a, f) => a + f.areaMz, 0);
-      const totalAreaHa = totalAreaMz * 0.7028;
-      const prod = fincasFiltradasActuales.reduce((a, f) => a + f.plantasProduccion, 0);
-      const des = fincasFiltradasActuales.reduce((a, f) => a + f.plantasDesarrollo, 0);
-      const totalLbs = fincasFiltradasActuales.reduce((a, f) => a + f.produccionLbs, 0);
-      const totalPlanilla = fincasFiltradasActuales.reduce((a, f) => a + f.pagosLpsAnual, 0);
+        const totalFincas = fincasFiltradasActuales.length;
+        const totalAreaMz = fincasFiltradasActuales.reduce((a, f) => a + f.areaMz, 0);
+        const totalAreaHa = totalAreaMz * 0.7028;
+        const prod = fincasFiltradasActuales.reduce((a, f) => a + f.plantasProduccion, 0);
+        const des = fincasFiltradasActuales.reduce((a, f) => a + f.plantasDesarrollo, 0);
+        const totalLbs = fincasFiltradasActuales.reduce((a, f) => a + f.produccionLbs, 0);
+        const totalPlanilla = fincasFiltradasActuales.reduce((a, f) => a + f.pagosLpsAnual, 0);
 
-      // Encabezado
-      doc.setFillColor(27, 77, 62);
-      doc.rect(0, 0, 842, 64, 'F');
-      doc.setTextColor(255, 255, 255);
-      doc.setFontSize(15);
-      doc.text('REPORTE ESTADÍSTICO - PROYECTO NACIONAL DE AGUACATES (HONDURAS)', 36, 28);
-      doc.setFontSize(10);
-      doc.text(`Filtro: ${filtroTxt}  |  Fecha: ${fechaTxt}  |  Rol: Administrador`, 36, 48);
+        // Página 1: Encabezado
+        doc.setFillColor(27, 77, 62);
+        doc.rect(0, 0, 842, 62, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(15);
+        doc.text('REPORTE ESTADÍSTICO - PROYECTO NACIONAL DE AGUACATES (HONDURAS)', 36, 27);
+        doc.setFontSize(10);
+        doc.text(`Filtro: ${filtroTxt}  |  Fecha: ${fechaTxt}  |  Rol: Administrador`, 36, 46);
 
-      // Resumen ejecutivo / KPIs
-      doc.autoTable({
-        startY: 76,
-        head: [['Fincas', 'Área (mz)', 'Área (ha)', 'Plantas Prod.', 'Plantas Desarr.', 'Prod. Est. (lbs)', 'Planilla Anual (Lps)']],
-        body: [[
-          totalFincas.toLocaleString('es-HN'),
-          totalAreaMz.toFixed(2),
-          totalAreaHa.toFixed(2),
-          prod.toLocaleString('es-HN'),
-          des.toLocaleString('es-HN'),
-          totalLbs.toLocaleString('es-HN'),
-          'L. ' + totalPlanilla.toLocaleString('es-HN', { minimumFractionDigits: 2 })
-        ]],
-        styles: { fontSize: 8.5, cellPadding: 4, halign: 'center' },
-        headStyles: { fillColor: [45, 106, 79] }
-      });
+        // Resumen ejecutivo
+        ejecutarAutoTable(doc, {
+          startY: 74,
+          head: [['Fincas', 'Área (mz)', 'Área (ha)', 'Plantas Prod.', 'Plantas Desarr.', 'Prod. Est. (lbs)', 'Planilla Anual (Lps)']],
+          body: [[
+            totalFincas.toLocaleString('es-HN'),
+            totalAreaMz.toFixed(2),
+            totalAreaHa.toFixed(2),
+            prod.toLocaleString('es-HN'),
+            des.toLocaleString('es-HN'),
+            totalLbs.toLocaleString('es-HN'),
+            'L. ' + totalPlanilla.toLocaleString('es-HN', { minimumFractionDigits: 2 })
+          ]],
+          styles: { fontSize: 8.5, cellPadding: 4, halign: 'center' },
+          headStyles: { fillColor: [45, 106, 79] }
+        });
 
-      // Gráficas visuales
-      const razas = ['Hass', 'Antillano', 'Criollo'];
-      const conteoRazas = razas.map(r => fincasFiltradasActuales.filter(f => f.variedad === r).length);
-      const imgRazas = await crearGraficaBase64(razas, conteoRazas, 'Fincas por Raza (Filtro Activo)', ['#1b4d3e', '#d4a373', '#588157']);
-      const imgPlantas = await crearGraficaBase64(['En Producción', 'En Desarrollo'], [prod, des], 'Estado de Plantas', ['#2d6a4f', '#ffb703']);
+        // Gráficas
+        const razas = ['Hass', 'Antillano', 'Criollo'];
+        const conteoRazas = razas.map(r => fincasFiltradasActuales.filter(f => f.variedad === r).length);
+        const imgRazas = await crearGraficaBase64(razas, conteoRazas, 'Fincas por Raza (Filtro Activo)', ['#1b4d3e', '#d4a373', '#588157']);
+        const imgPlantas = await crearGraficaBase64(['En Producción', 'En Desarrollo'], [prod, des], 'Estado de Plantas', ['#2d6a4f', '#ffb703']);
 
-      const yGraficas = doc.lastAutoTable.finalY + 12;
-      doc.addImage(imgRazas, 'PNG', 36, yGraficas, 370, 140);
-      doc.addImage(imgPlantas, 'PNG', 430, yGraficas, 370, 140);
+        const yGraficas = doc.lastAutoTable.finalY + 12;
+        doc.addImage(imgRazas, 'PNG', 36, yGraficas, 370, 135);
+        doc.addImage(imgPlantas, 'PNG', 430, yGraficas, 370, 135);
 
-      // Tabla consolidada municipal
-      const filas = Array.from(document.querySelectorAll('#tbodyRanking tr')).map(tr =>
-        Array.from(tr.children).map(td => td.innerText.trim())
-      );
+        // Ranking municipal
+        const filasRanking = Array.from(document.querySelectorAll('#tbodyRanking tr')).map(tr =>
+          Array.from(tr.children).map(td => td.innerText.trim())
+        );
 
-      doc.autoTable({
-        startY: yGraficas + 154,
-        head: [['#', 'Depto.', 'Municipio', 'Fincas', 'Área (mz)', 'Prod.', 'Desarr.', 'Riego', 'Fuente', 'TP', 'TT', 'Planilla (Lps)']],
-        body: filas,
-        styles: { fontSize: 8, cellPadding: 3.5 },
-        headStyles: { fillColor: [27, 77, 62] }
-      });
+        ejecutarAutoTable(doc, {
+          startY: yGraficas + 148,
+          head: [['#', 'Depto.', 'Municipio', 'Fincas', 'Área (mz)', 'Prod.', 'Desarr.', 'Riego', 'Fuente', 'TP', 'TT', 'Planilla (Lps)']],
+          body: filasRanking,
+          styles: { fontSize: 7.5, cellPadding: 3 },
+          headStyles: { fillColor: [27, 77, 62] }
+        });
 
-      const slug = filtroTxt.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-      doc.save(`reporte_aguacate_${slug}_${fechaTxt.replace(/\//g, '-')}.pdf`);
+        // Página 2: Detalle de fincas filtradas por nombre del productor
+        doc.addPage('a4', 'landscape');
+        doc.setFillColor(27, 77, 62);
+        doc.rect(0, 0, 842, 52, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(13);
+        doc.text('DETALLE DE FINCAS FILTRADAS (ORDEN ALFABÉTICO POR PRODUCTOR)', 36, 24);
+        doc.setFontSize(9.5);
+        doc.text(`Filtro: ${filtroTxt}  |  Total fincas: ${totalFincas}`, 36, 40);
+
+        const fincasOrdenadas = [...fincasFiltradasActuales].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+        const filasDetalle = fincasOrdenadas.map((f, i) => [
+          i + 1,
+          f.nombre,
+          f.departamento,
+          f.municipio,
+          f.variedad,
+          f.areaMz.toFixed(2),
+          f.plantasProduccion.toLocaleString('es-HN'),
+          f.tieneRiego ? `Sí (${f.tipoRiego})` : 'No',
+          f.produccionLbs.toLocaleString('es-HN')
+        ]);
+
+        ejecutarAutoTable(doc, {
+          startY: 66,
+          head: [['#', 'Productor', 'Departamento', 'Municipio', 'Raza', 'Área (mz)', 'Plantas Prod.', 'Riego', 'Prod. (lbs)']],
+          body: filasDetalle,
+          styles: { fontSize: 7.5, cellPadding: 3 },
+          headStyles: { fillColor: [45, 106, 79] }
+        });
+
+        const slug = filtroTxt.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+        doc.save(`reporte_aguacate_${slug}_${fechaTxt.replace(/\//g, '-')}.pdf`);
+      } catch (err) {
+        console.error('Error generando PDF:', err);
+        alert('No se pudo generar el PDF: ' + err.message);
+      }
     }
 
     // --- MODALES Y GRÁFICOS ---
@@ -1114,37 +974,20 @@
       let conteoAntillano = fincasFiltradasActuales.filter(f => f.variedad === 'Antillano').length;
       let conteoCriollo = fincasFiltradasActuales.filter(f => f.variedad === 'Criollo').length;
       let totalActual = fincasFiltradasActuales.length;
-
       let fincasRaza = { 'Hass': conteoHass, 'Antillano': conteoAntillano, 'Criollo': conteoCriollo };
 
-      let cardsDiv = document.getElementById('cardsFincasRazas');
-      cardsDiv.innerHTML = '';
-      Object.keys(fincasRaza).forEach(r => {
+      document.getElementById('cardsFincasRazas').innerHTML = Object.keys(fincasRaza).map(r => {
         let val = fincasRaza[r];
         let pct = totalActual > 0 ? ((val / totalActual) * 100).toFixed(1) : "0";
-        cardsDiv.innerHTML += `
-          <div class="col-4">
-            <div class="p-2 border rounded bg-light shadow-sm">
-              <span class="d-block small text-muted fw-bold text-uppercase">${r}</span>
-              <span class="fs-4 fw-bold text-success">${val}</span>
-              <small class="text-muted d-block" style="font-size:0.7rem;">(${pct}%)</small>
-            </div>
-          </div>
-        `;
-      });
+        return `<div class="col-4"><div class="p-2 border rounded bg-light shadow-sm"><span class="d-block small text-muted fw-bold text-uppercase">${r}</span><span class="fs-4 fw-bold text-success">${val}</span><small class="text-muted d-block" style="font-size:0.7rem;">(${pct}%)</small></div></div>`;
+      }).join('');
 
       if (chartFincasInst) { chartFincasInst.destroy(); chartFincasInst = null; }
-      let ctx = document.getElementById('chartFincasRazas').getContext('2d');
-      chartFincasInst = new Chart(ctx, {
+      chartFincasInst = new Chart(document.getElementById('chartFincasRazas').getContext('2d'), {
         type: 'bar',
-        data: {
-          labels: Object.keys(fincasRaza),
-          datasets: [{ label: 'Número de Fincas', data: Object.values(fincasRaza), backgroundColor: ['#1b4d3e', '#d4a373', '#588157'], borderRadius: 6 }]
-        },
+        data: { labels: Object.keys(fincasRaza), datasets: [{ label: 'Número de Fincas', data: Object.values(fincasRaza), backgroundColor: ['#1b4d3e', '#d4a373', '#588157'], borderRadius: 6 }] },
         options: {
-          indexAxis: 'y',
-          responsive: true,
-          maintainAspectRatio: false,
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
           plugins: {
             legend: { display: false },
             datalabels: {
@@ -1155,58 +998,30 @@
           scales: { x: { beginAtZero: true, grace: '20%', ticks: { precision: 0 } } }
         }
       });
-
       new bootstrap.Modal(document.getElementById('modalFincasRazas')).show();
     }
 
     function mostrarModalAreaRazas() {
-      let razas = {
-        'Hass': { area: 0, plantas: 0, prod: 0, des: 0 },
-        'Antillano': { area: 0, plantas: 0, prod: 0, des: 0 },
-        'Criollo': { area: 0, plantas: 0, prod: 0, des: 0 }
-      };
+      let razas = { 'Hass': { area: 0, plantas: 0, prod: 0, des: 0 }, 'Antillano': { area: 0, plantas: 0, prod: 0, des: 0 }, 'Criollo': { area: 0, plantas: 0, prod: 0, des: 0 } };
       let totalPlantasGlobal = fincasFiltradasActuales.reduce((acc, f) => acc + f.plantasProduccion + f.plantasDesarrollo, 0);
-
       fincasFiltradasActuales.forEach(f => {
         let r = razas[f.variedad] ? f.variedad : 'Criollo';
-        razas[r].area += f.areaMz;
-        razas[r].plantas += (f.plantasProduccion + f.plantasDesarrollo);
-        razas[r].prod += f.plantasProduccion;
-        razas[r].des += f.plantasDesarrollo;
+        razas[r].area += f.areaMz; razas[r].plantas += (f.plantasProduccion + f.plantasDesarrollo);
+        razas[r].prod += f.plantasProduccion; razas[r].des += f.plantasDesarrollo;
       });
-
-      let tbody = document.getElementById('tbodyModalAreaRazas');
-      tbody.innerHTML = '';
       let dataPlantas = [];
-
-      Object.keys(razas).forEach(r => {
-        let item = razas[r];
-        let areaHa = item.area * 0.7028;
+      document.getElementById('tbodyModalAreaRazas').innerHTML = Object.keys(razas).map(r => {
+        let item = razas[r], areaHa = item.area * 0.7028;
         let pct = totalPlantasGlobal > 0 ? ((item.plantas / totalPlantasGlobal) * 100).toFixed(1) : "0";
         dataPlantas.push(item.plantas);
-
-        tbody.innerHTML += `
-          <tr>
-            <td class="fw-bold text-start">${r}</td>
-            <td>${item.area.toFixed(2)} mz<br><small class="text-muted">${areaHa.toFixed(2)} ha</small></td>
-            <td class="fw-bold">${item.plantas.toLocaleString('es-HN')}<br><small class="text-success">${pct}%</small></td>
-            <td class="text-success">${item.prod.toLocaleString('es-HN')}</td>
-            <td class="text-warning">${item.des.toLocaleString('es-HN')}</td>
-          </tr>
-        `;
-      });
-
+        return `<tr><td class="fw-bold text-start">${r}</td><td>${item.area.toFixed(2)} mz<br><small class="text-muted">${areaHa.toFixed(2)} ha</small></td><td class="fw-bold">${item.plantas.toLocaleString('es-HN')}<br><small class="text-success">${pct}%</small></td><td class="text-success">${item.prod.toLocaleString('es-HN')}</td><td class="text-warning">${item.des.toLocaleString('es-HN')}</td></tr>`;
+      }).join('');
       if (chartAreaInst) chartAreaInst.destroy();
-      let ctx = document.getElementById('chartAreaRazas').getContext('2d');
-      chartAreaInst = new Chart(ctx, {
+      chartAreaInst = new Chart(document.getElementById('chartAreaRazas').getContext('2d'), {
         type: 'doughnut',
         data: { labels: Object.keys(razas), datasets: [{ data: dataPlantas, backgroundColor: ['#1b4d3e', '#d4a373', '#588157'] }] },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }, datalabels: { display: false } }
-        }
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }, datalabels: { display: false } } }
       });
-
       new bootstrap.Modal(document.getElementById('modalAreaRazas')).show();
     }
 
@@ -1214,70 +1029,49 @@
       let prod = fincasFiltradasActuales.reduce((acc, f) => acc + f.plantasProduccion, 0);
       let des = fincasFiltradasActuales.reduce((acc, f) => acc + f.plantasDesarrollo, 0);
       let total = prod + des;
-
       document.getElementById('lblPlantasProdModal').innerText = `${prod.toLocaleString('es-HN')} (${total > 0 ? ((prod / total) * 100).toFixed(1) : "0"}%)`;
       document.getElementById('lblPlantasDesModal').innerText = `${des.toLocaleString('es-HN')} (${total > 0 ? ((des / total) * 100).toFixed(1) : "0"}%)`;
-
       if (chartPlantasInst) { chartPlantasInst.destroy(); chartPlantasInst = null; }
-      let ctx = document.getElementById('chartPlantasEstado').getContext('2d');
-      chartPlantasInst = new Chart(ctx, {
+      chartPlantasInst = new Chart(document.getElementById('chartPlantasEstado').getContext('2d'), {
         type: 'bar',
-        data: {
-          labels: ['En Producción', 'En Desarrollo'],
-          datasets: [{ label: 'Cantidad de Plantas', data: [prod, des], backgroundColor: ['#2d6a4f', '#ffb703'], borderRadius: 6 }]
-        },
+        data: { labels: ['En Producción', 'En Desarrollo'], datasets: [{ label: 'Cantidad de Plantas', data: [prod, des], backgroundColor: ['#2d6a4f', '#ffb703'], borderRadius: 6 }] },
         options: {
           responsive: true, maintainAspectRatio: false, layout: { padding: { top: 25 } },
           plugins: {
             legend: { display: false },
-            datalabels: {
-              anchor: 'end', align: 'top', color: '#212529', font: { weight: 'bold', size: 13 },
-              formatter: value => `${value.toLocaleString('es-HN')} (${total > 0 ? ((value / total) * 100).toFixed(1) : "0"}%)`
-            }
+            datalabels: { anchor: 'end', align: 'top', color: '#212529', font: { weight: 'bold', size: 13 }, formatter: v => `${v.toLocaleString('es-HN')} (${total > 0 ? ((v / total) * 100).toFixed(1) : "0"}%)` }
           },
           scales: { y: { beginAtZero: true, grace: '15%' } }
         }
       });
-
       new bootstrap.Modal(document.getElementById('modalPlantasDetalle')).show();
     }
 
     function mostrarModalProduccionRazas() {
       let res = { 'Hass': { lbs: 0, unidades: 0 }, 'Antillano': { lbs: 0, unidades: 0 }, 'Criollo': { lbs: 0, unidades: 0 } };
       let totalLbs = 0, totalUnidades = 0;
-
       fincasFiltradasActuales.forEach(f => {
         let r = res[f.variedad] ? f.variedad : 'Criollo';
-        res[r].lbs += f.produccionLbs;
-        res[r].unidades += f.produccionUnidades;
-        totalLbs += f.produccionLbs;
-        totalUnidades += f.produccionUnidades;
+        res[r].lbs += f.produccionLbs; res[r].unidades += f.produccionUnidades;
+        totalLbs += f.produccionLbs; totalUnidades += f.produccionUnidades;
       });
-
-      let tbody = document.getElementById('tbodyProduccionRazas');
-      tbody.innerHTML = '';
-      Object.keys(res).forEach(r => {
-        tbody.innerHTML += `<tr><td class="fw-bold text-start ps-3">${r}</td><td class="text-success">${res[r].lbs.toLocaleString('es-HN')} lbs</td><td class="text-primary">${res[r].unidades.toLocaleString('es-HN')} unidades</td></tr>`;
-      });
-
+      document.getElementById('tbodyProduccionRazas').innerHTML = Object.keys(res).map(r => `<tr><td class="fw-bold text-start ps-3">${r}</td><td class="text-success">${res[r].lbs.toLocaleString('es-HN')} lbs</td><td class="text-primary">${res[r].unidades.toLocaleString('es-HN')} unidades</td></tr>`).join('');
       document.getElementById('tfootProduccionRazas').innerHTML = `<tr><td class="text-start ps-3">TOTAL GENERAL</td><td class="text-success">${totalLbs.toLocaleString('es-HN')} lbs</td><td class="text-primary">${totalUnidades.toLocaleString('es-HN')} unidades</td></tr>`;
       new bootstrap.Modal(document.getElementById('modalProduccionRazas')).show();
     }
 
     function mostrarModalConRiegoDetalle() {
       let fincasConRiego = fincasFiltradasActuales.filter(f => f.tieneRiego).sort((a, b) => a.nombre.localeCompare(b.nombre));
-      let html = fincasConRiego.map(f => `<tr><td class="col-productor">${f.nombre}</td><td>${f.departamento}</td><td>${f.municipio}</td><td>${f.areaMz.toFixed(2)} mz</td><td class="text-center"><span class="badge bg-success bg-opacity-75 text-white">${f.tipoRiego}</span></td></tr>`).join('');
-      document.getElementById('modalCuerpoConRiego').innerHTML = html || '<tr><td colspan="5" class="text-center text-muted py-3">No hay fincas con riego registradas.</td></tr>';
+      document.getElementById('modalCuerpoConRiego').innerHTML = fincasConRiego.map(f => `<tr><td class="col-productor">${f.nombre}</td><td>${f.departamento}</td><td>${f.municipio}</td><td>${f.areaMz.toFixed(2)} mz</td><td class="text-center"><span class="badge bg-success bg-opacity-75 text-white">${f.tipoRiego}</span></td></tr>`).join('') || '<tr><td colspan="5" class="text-center text-muted py-3">No hay fincas con riego registradas.</td></tr>';
       new bootstrap.Modal(document.getElementById('modalDetalleConRiego')).show();
     }
 
     function mostrarModalSinRiegoDetalle() {
       let fincas = fincasFiltradasActuales.filter(f => !f.tieneRiego).sort((a, b) => a.nombre.localeCompare(b.nombre));
-      let filasHtml = fincas.map(f => {
+      document.getElementById('modalCuerpoSinRiego').innerHTML = fincas.map(f => {
         let estadoFuente = f.fuenteAguaSinRiego ? '<span class="badge bg-warning text-dark px-2 py-1">Con Fuente (Potencial)</span>' : '<span class="badge bg-secondary px-2 py-1">Sin Fuente Registrada</span>';
         return `<tr><td class="col-productor">${f.nombre}</td><td>${f.departamento}</td><td>${f.municipio}</td><td class="text-center">${estadoFuente}</td><td>${f.areaMz.toFixed(2)} mz</td></tr>`;
-      }).join('');
-      document.getElementById('modalCuerpoSinRiego').innerHTML = filasHtml || '<tr><td colspan="5" class="text-center text-muted py-3">No hay registros sin riego para mostrar.</td></tr>';
+      }).join('') || '<tr><td colspan="5" class="text-center text-muted py-3">No hay registros sin riego para mostrar.</td></tr>';
       new bootstrap.Modal(document.getElementById('modalDetalleSinRiego')).show();
     }
 
@@ -1285,54 +1079,37 @@
       let montoPerm = fincasFiltradasActuales.reduce((acc, f) => acc + f.pagoPermAnual, 0);
       let montoTemp = fincasFiltradasActuales.reduce((acc, f) => acc + f.pagoTempAnual, 0);
       let montoTotal = montoPerm + montoTemp;
-
       let pctPerm = montoTotal > 0 ? ((montoPerm / montoTotal) * 100).toFixed(1) : "0";
       let pctTemp = montoTotal > 0 ? ((montoTemp / montoTotal) * 100).toFixed(1) : "0";
-
       document.getElementById('lblMoPermCant').innerText = fincasFiltradasActuales.reduce((acc, f) => acc + f.trabajadoresPerm, 0);
       document.getElementById('lblMoPermMonto').innerText = "L. " + montoPerm.toLocaleString('es-HN', {minimumFractionDigits: 2});
       document.getElementById('lblMoPermPct').innerText = pctPerm + "% de inversión";
-
       document.getElementById('lblMoTempCant').innerText = fincasFiltradasActuales.reduce((acc, f) => acc + f.trabajadoresTemp, 0);
       document.getElementById('lblMoTempMonto').innerText = "L. " + montoTemp.toLocaleString('es-HN', {minimumFractionDigits: 2});
       document.getElementById('lblMoTempPct').innerText = pctTemp + "% de inversión";
-
       if (chartMoInst) chartMoInst.destroy();
-      let ctx = document.getElementById('chartManoObra').getContext('2d');
-      chartMoInst = new Chart(ctx, {
+      chartMoInst = new Chart(document.getElementById('chartManoObra').getContext('2d'), {
         type: 'bar',
         data: { labels: [`Permanentes (${pctPerm}%)`, `Temporales (${pctTemp}%)`], datasets: [{ label: 'Inversión Anual (Lps)', data: [montoPerm, montoTemp], backgroundColor: ['#2d6a4f', '#ffb703'], borderRadius: 6 }] },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, datalabels: { display: false } } }
       });
-
       new bootstrap.Modal(document.getElementById('modalManoObraDetalle')).show();
     }
 
     function mostrarModalPlanillaDetalle() {
-      let deptosMap = {}, munisMap = {};
-      let totPerm = 0, totTemp = 0, totMonto = 0;
-
+      let deptosMap = {}, munisMap = {}, totPerm = 0, totTemp = 0, totMonto = 0;
       fincasFiltradasActuales.forEach(f => {
         totPerm += f.trabajadoresPerm; totTemp += f.trabajadoresTemp; totMonto += f.pagosLpsAnual;
         if (!deptosMap[f.departamento]) deptosMap[f.departamento] = { perm: 0, temp: 0, monto: 0 };
         deptosMap[f.departamento].perm += f.trabajadoresPerm; deptosMap[f.departamento].temp += f.trabajadoresTemp; deptosMap[f.departamento].monto += f.pagosLpsAnual;
-
         let mKey = `${f.departamento}|${f.municipio}`;
         if (!munisMap[mKey]) munisMap[mKey] = { depto: f.departamento, muni: f.municipio, perm: 0, temp: 0, monto: 0 };
         munisMap[mKey].perm += f.trabajadoresPerm; munisMap[mKey].temp += f.trabajadoresTemp; munisMap[mKey].monto += f.pagosLpsAnual;
       });
-
-      document.getElementById('tbodyPlanillaDepto').innerHTML = Object.keys(deptosMap).sort().map(d => {
-        let item = deptosMap[d];
-        return `<tr><td><strong>${d}</strong></td><td class="text-center">${item.perm}</td><td class="text-center">${item.temp}</td><td class="text-end fw-bold">L. ${item.monto.toLocaleString('es-HN', {minimumFractionDigits: 2})}</td></tr>`;
-      }).join('');
+      document.getElementById('tbodyPlanillaDepto').innerHTML = Object.keys(deptosMap).sort().map(d => `<tr><td><strong>${d}</strong></td><td class="text-center">${deptosMap[d].perm}</td><td class="text-center">${deptosMap[d].temp}</td><td class="text-end fw-bold">L. ${deptosMap[d].monto.toLocaleString('es-HN', {minimumFractionDigits: 2})}</td></tr>`).join('');
       document.getElementById('tfootPlanillaDepto').innerHTML = `<tr><td>TOTAL GENERAL</td><td class="text-center">${totPerm}</td><td class="text-center">${totTemp}</td><td class="text-end">L. ${totMonto.toLocaleString('es-HN', {minimumFractionDigits: 2})}</td></tr>`;
-
-      document.getElementById('tbodyPlanillaMuni').innerHTML = Object.values(munisMap).sort((a,b) => b.monto - a.monto).map(item =>
-        `<tr><td>${item.depto}</td><td><strong>${item.muni}</strong></td><td class="text-center">${item.perm}</td><td class="text-center">${item.temp}</td><td class="text-end fw-bold">L. ${item.monto.toLocaleString('es-HN', {minimumFractionDigits: 2})}</td></tr>`
-      ).join('');
+      document.getElementById('tbodyPlanillaMuni').innerHTML = Object.values(munisMap).sort((a,b) => b.monto - a.monto).map(item => `<tr><td>${item.depto}</td><td><strong>${item.muni}</strong></td><td class="text-center">${item.perm}</td><td class="text-center">${item.temp}</td><td class="text-end fw-bold">L. ${item.monto.toLocaleString('es-HN', {minimumFractionDigits: 2})}</td></tr>`).join('');
       document.getElementById('tfootPlanillaMuni').innerHTML = `<tr><td colspan="2">TOTAL GENERAL</td><td class="text-center">${totPerm}</td><td class="text-center">${totTemp}</td><td class="text-end">L. ${totMonto.toLocaleString('es-HN', {minimumFractionDigits: 2})}</td></tr>`;
-
       new bootstrap.Modal(document.getElementById('modalPlanillaDetalle')).show();
     }
 
