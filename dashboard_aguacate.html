@@ -521,31 +521,24 @@
       Chart.register(ChartDataLabels);
     }
 
-    // --- CONTROL DE ROL (ADMIN, ADMINISTRADOR Y KEIBER; BLOQUEA INVITADO) ---
-    function obtenerRolUsuario() {
-      const urlParams = new URLSearchParams(window.location.search);
-      const urlRol = urlParams.get('rol') || urlParams.get('usuario');
-      if (urlRol) return String(urlRol).toLowerCase().trim();
-
-      const clavesSesion = ['pnah_sesion', 'sesionUsuario', 'usuarioActual'];
-      for (const clave of clavesSesion) {
-        const raw = sessionStorage.getItem(clave) || localStorage.getItem(clave);
-        if (raw) {
-          try {
-            const obj = JSON.parse(raw);
-            const valor = (obj && (obj.rol || obj.usuario || obj.nombre)) || '';
-            if (valor) return String(valor).toLowerCase().trim();
-          } catch (_) {}
-        }
-      }
-
-      const directo = sessionStorage.getItem('rolUsuario') || localStorage.getItem('rolUsuario') || 'invitado';
-      return String(directo).toLowerCase().trim();
+    // --- SESIÓN COMPARTIDA CON login.html E index.html (current_session) ---
+    function obtenerSesionActual() {
+      const raw = sessionStorage.getItem('current_session') || localStorage.getItem('current_session');
+      if (!raw) return null;
+      try {
+        const sesion = JSON.parse(raw);
+        if (sesion && typeof sesion === 'object') return sesion;
+      } catch (_) {}
+      return null;
     }
 
     function esUsuarioAdmin() {
-      const rol = obtenerRolUsuario();
-      return rol === 'admin' || rol === 'administrador' || rol === 'keiber';
+      const sesion = obtenerSesionActual();
+      if (!sesion) return false;
+      const rol = String(sesion.role || '').toLowerCase().trim();
+      const user = String(sesion.user || '').toLowerCase().trim();
+      if (rol === 'invitado') return false;
+      return rol === 'admin' || rol === 'administrador' || user === 'admin' || user === 'keiberth';
     }
 
     function aplicarPermisosUI() {
@@ -813,7 +806,7 @@
       `;
     }
 
-    // --- GENERACIÓN DE REPORTE PDF (CON FALLBACK SI FALTA AUTOTABLE) ---
+    // --- GENERACIÓN DE REPORTE PDF (2 PÁGINAS + FALLBACK) ---
     function tieneAutoTable(doc) {
       return typeof doc.autoTable === 'function' || typeof window.jspdfAutoTable === 'function';
     }
@@ -861,9 +854,10 @@
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' });
 
+        const sesion = obtenerSesionActual() || {};
         const filtroTxt = document.getElementById('lblFiltroActual').innerText;
         const fechaTxt = new Date().toLocaleDateString('es-HN');
-        const rolTxt = obtenerRolUsuario();
+        const usuarioTxt = sesion.name || sesion.user || 'admin';
 
         const totalFincas = fincasFiltradasActuales.length;
         const totalAreaMz = fincasFiltradasActuales.reduce((a, f) => a + f.areaMz, 0);
@@ -875,14 +869,14 @@
 
         const fincasOrdenadas = [...fincasFiltradasActuales].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
 
-        // Encabezado Página 1
+        // Página 1: Encabezado
         doc.setFillColor(27, 77, 62);
         doc.rect(0, 0, 842, 62, 'F');
         doc.setTextColor(255, 255, 255);
         doc.setFontSize(15);
         doc.text('REPORTE ESTADÍSTICO - PROYECTO NACIONAL DE AGUACATES (HONDURAS)', 36, 27);
         doc.setFontSize(10);
-        doc.text(`Filtro: ${filtroTxt}  |  Fecha: ${fechaTxt}  |  Usuario/Rol: ${rolTxt}`, 36, 46);
+        doc.text(`Filtro: ${filtroTxt}  |  Fecha: ${fechaTxt}  |  Usuario: ${usuarioTxt}`, 36, 46);
 
         if (tieneAutoTable(doc)) {
           ejecutarAutoTable(doc, {
@@ -952,7 +946,6 @@
             headStyles: { fillColor: [45, 106, 79] }
           });
         } else {
-          // Fallback si autoTable no cargó
           doc.setTextColor(33, 37, 41);
           doc.setFontSize(11);
           doc.text(`Fincas: ${totalFincas} | Área: ${totalAreaMz.toFixed(2)} mz (${totalAreaHa.toFixed(2)} ha) | Prod.: ${totalLbs.toLocaleString('es-HN')} lbs`, 36, 90);
